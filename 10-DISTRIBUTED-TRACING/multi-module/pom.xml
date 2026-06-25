@@ -12,6 +12,7 @@
     <modules>
         <module>fraudservice</module>
         <module>customerservice</module>
+        <module>notificationservice</module>
         <module>common</module>
     </modules>
 

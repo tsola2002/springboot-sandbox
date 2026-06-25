@@ -8,6 +8,8 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class FraudResponse {
+
     private String customerId;
     private boolean fraudulent;
+    
 }
