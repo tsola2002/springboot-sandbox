@@ -1,13 +1,13 @@
-package com.tsola2002.demo;
+package com.tsola2002.introgradle;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class IntroappApplication {
+public class IntrogradleApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(IntroappApplication.class, args);
+		SpringApplication.run(IntrogradleApplication.class, args);
 	}
 
 }
