@@ -10,4 +10,5 @@ public class DemoApplication {
         SpringApplication.run(DemoApplication.class, args);
         System.out.println("Hello from omatsola's spring application");
     }
+    
 }
