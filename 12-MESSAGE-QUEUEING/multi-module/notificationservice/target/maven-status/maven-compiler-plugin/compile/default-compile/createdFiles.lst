@@ -1,0 +1,8 @@
+com\tsola2002\notificationservice\repository\NotificationRepository.class
+com\tsola2002\notificationservice\consumer\NotificationConsumer.class
+com\tsola2002\notificationservice\NotificationServiceApplication.class
+com\tsola2002\notificationservice\config\NotificationConfig.class
+com\tsola2002\notificationservice\entity\Notification$NotificationBuilder.class
+com\tsola2002\notificationservice\entity\Notification.class
+com\tsola2002\notificationservice\controller\NotificationController.class
+com\tsola2002\notificationservice\service\NotificationService.class

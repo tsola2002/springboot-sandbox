@@ -1,4 +1,9 @@
+com\tsola2002\customerservice\repository\CustomerRepository.class
 com\tsola2002\customerservice\controller\CustomerController.class
+com\tsola2002\customerservice\dto\CustomerRegistrationRequest.class
+com\tsola2002\customerservice\entity\Customer.class
 com\tsola2002\customerservice\config\AppConfig.class
-com\tsola2002\customerservice\CustomerServiceApplication.class
 com\tsola2002\customerservice\dto\FraudResponse.class
+com\tsola2002\customerservice\service\CustomerService.class
+com\tsola2002\customerservice\CustomerServiceApplication.class
+com\tsola2002\customerservice\entity\Customer$CustomerBuilder.class
