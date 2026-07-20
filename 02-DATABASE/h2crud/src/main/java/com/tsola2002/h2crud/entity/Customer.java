@@ -1,5 +1,6 @@
 package com.tsola2002.h2crud.entity;
 
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
