@@ -9,12 +9,14 @@
         <outputRelativeToContentRoot value="true" />
         <module name="fraudservice" />
         <module name="clients" />
-        <module name="common" />
         <module name="customerservice" />
         <module name="notificationservice" />
         <module name="amqp" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="common" target="21" />
+    </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
