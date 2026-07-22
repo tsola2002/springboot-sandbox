@@ -5,6 +5,10 @@ spring:
   application:
     name: customerservice
 
+clients:
+  fraud:
+    url: http://localhost:8081
+
 management:
   tracing:
     sampling:
