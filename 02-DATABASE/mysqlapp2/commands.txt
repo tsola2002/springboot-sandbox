@@ -1,0 +1,26 @@
+// CREATE A CUSTOMER
+curl -X POST "http://localhost:8080/api/v1/customers" ^
+-H "Content-Type: application/json" ^
+-d "{\"name\":\"Great Yahoo\",\"address\":\"419 Surulere Phase 1\",\"gender\":\"Male\"}"
+
+curl -X POST "http://localhost:8080/api/v1/customers" ^
+-H "Content-Type: application/json" ^
+-d "{\"name\":\"Jane Doe\",\"address\":\"619 Surulere Phase 1\",\"gender\":\"Female\"}"
+
+// VIEW ALL CUSTOMERS
+curl -X GET http://localhost:8080/api/v1/customers
+
+// VIEW A PARTICULAR CUSTOMER
+curl -X GET http://localhost:8080/api/v1/customers/1
+curl -X GET http://localhost:8080/api/v1/customers/2
+
+// UPDATE A CUSTOMER
+curl -X PUT "http://localhost:8080/api/v1/customers/1" ^
+-H "Content-Type: application/json" ^
+-d "{\"name\":\"Great Yahoo\",\"address\":\"419 Surulere Phase 1\",\"gender\":\"Male\"}"
+
+// DELETE A CUSTOMER
+curl -X DELETE http://localhost:8080/api/v1/customers/1
+
+// SWAGGER UI
+localhost:8080/swagger-ui.html

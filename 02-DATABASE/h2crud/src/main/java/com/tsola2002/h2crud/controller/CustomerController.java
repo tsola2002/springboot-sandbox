@@ -22,6 +22,7 @@ public class CustomerController {
     // GET: Retrieve all customers
     @GetMapping
     public List<Customer> getAllCustomers(){
+
         return customerService.getAllCustomers();
     }
 
@@ -40,7 +41,7 @@ public class CustomerController {
     }
 
     // PUT: Update an existing customer
-    @PutMapping
+    @PutMapping("/{id}")
     public ResponseEntity<Customer> updateCustomer(
             @PathVariable Integer id,
             @RequestBody Customer customer){
@@ -49,8 +50,8 @@ public class CustomerController {
     }
 
     // DELETE: Delete a customer
-    @DeleteMapping
-    public ResponseEntity<Void> deleteCustomer(Integer id){
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteCustomer(@PathVariable Integer id){
         customerService.deleteCustomer(id);
         return ResponseEntity.noContent().build();
     }

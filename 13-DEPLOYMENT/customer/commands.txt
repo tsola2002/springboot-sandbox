@@ -1,0 +1,2 @@
+// BUILD AN IMAGE
+docker build -t customer-image .
