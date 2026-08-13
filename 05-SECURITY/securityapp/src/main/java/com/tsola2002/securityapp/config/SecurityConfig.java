@@ -15,7 +15,6 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
 
 
-
     @Bean
     public InMemoryUserDetailsManager inMemoryUserDetailsManager() {
         // CREATE USER AND ROLES
@@ -48,9 +47,9 @@ public class SecurityConfig {
                 configurer
                         .requestMatchers(HttpMethod.GET, "/api/v1/employees").hasRole("EMPLOYEE")
                         .requestMatchers(HttpMethod.GET, "/api/v1/employees/**").hasRole("EMPLOYEE")
-                        .requestMatchers(HttpMethod.POST, "/api/v1/employees/**").hasRole("MANAGER")
                         .requestMatchers(HttpMethod.POST, "/api/v1/employees").hasRole("MANAGER")
-                        .requestMatchers(HttpMethod.PUT, "/api/v1/employees").hasRole("MANAGER")
+                       // .requestMatchers(HttpMethod.POST, "/api/v1/employees").hasRole("MANAGER")
+                        .requestMatchers(HttpMethod.PUT, "/api/v1/employees/**").hasRole("MANAGER")
                         .requestMatchers(HttpMethod.DELETE, "/api/v1/employees/**").hasRole("ADMIN"));
 
         // using basic auth

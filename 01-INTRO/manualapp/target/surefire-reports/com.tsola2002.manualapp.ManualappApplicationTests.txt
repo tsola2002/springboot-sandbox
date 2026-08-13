@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.tsola2002.manualapp.ManualappApplicationTests
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.063 s -- in com.tsola2002.manualapp.ManualappApplicationTests
