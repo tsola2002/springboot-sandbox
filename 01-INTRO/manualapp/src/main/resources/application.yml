@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: ymlapp
+
+  datasource:
+    url: jdbc:postgres://localhost:5432/mysqldb
+    username: postgres
+    password: password
+    initialize: false
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    generate-ddl: true
+    hibernate:
+      ddl-auto: update
+    database: default
+    show-sql: true
+
+server:
+  port: 9000
+
