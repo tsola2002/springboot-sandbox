@@ -34,9 +34,22 @@ public class CustomerController {
     }
 
     // POST: Create a new customer
+//    @PostMapping
+//    public ResponseEntity<Customer> createCustomer(
+//            @RequestBody Customer customer){
+//        Customer savedCustomer = customerService.createCustomer(customer);
+//        return new ResponseEntity<>(savedCustomer, HttpStatus.CREATED);
+//    }
+
+    // POST: Create a new customer
     @PostMapping
-    public ResponseEntity<Customer> createCustomer(@RequestBody Customer customer){
-        Customer savedCustomer = customerService.createCustomer(customer);
+    public ResponseEntity<List<Customer>> createCustomer(
+            @RequestBody List<Customer> customer){
+        List<Customer> savedCustomer = new java.util.ArrayList<>(List.of());
+        for (int i=0; i < customer.size(); i++) {
+            Customer newCustomer = customerService.createCustomer(customer.get(i));
+            savedCustomer.add(newCustomer);
+        }
         return new ResponseEntity<>(savedCustomer, HttpStatus.CREATED);
     }
 
@@ -45,7 +58,8 @@ public class CustomerController {
     public ResponseEntity<Customer> updateCustomer(
             @PathVariable Integer id,
             @RequestBody Customer customer){
-        Customer updatedCustomer = customerService.updateCustomer(id, customer);
+        Customer updatedCustomer = customerService.
+                updateCustomer(id, customer);
         return ResponseEntity.ok(updatedCustomer);
     }
 
@@ -55,14 +69,4 @@ public class CustomerController {
         customerService.deleteCustomer(id);
         return ResponseEntity.noContent().build();
     }
-
-
-
-
-
-
-
-
-
-
 }

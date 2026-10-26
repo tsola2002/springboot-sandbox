@@ -2,6 +2,7 @@ package com.tsola2002.securityapp.config;
 
 import com.tsola2002.securityapp.service.JwtService;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -21,14 +22,10 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import java.util.List;
 
 @Configuration
+@RequiredArgsConstructor
 public class SecurityConfig {
 
-
     private final JwtService jwtService;
-
-    public SecurityConfig(JwtService jwtService) {
-        this.jwtService = jwtService;
-    }
 
     @Bean
     public JwtAuthFilter jwtAuthFilter() {
@@ -38,23 +35,18 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http)
             throws Exception {
-
         http
-
                 // ✅ ENABLE CORS
-                .cors(cors -> cors.configurationSource(corsConfigurationSource()))
-
+                 .cors(cors
+                         -> cors.configurationSource(corsConfigurationSource()))
                 // ✅ DISABLE CSRF
                 .csrf(csrf -> csrf.disable())
-
                 // ✅ STATELESS JWT
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
-
                 // ✅ AUTH RULES
                 .authorizeHttpRequests(auth -> auth
-
                         // allow preflight requests
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 

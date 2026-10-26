@@ -15,21 +15,24 @@ function CustomerTable() {
   const [edit, setEdit] = useState(null);
   const { enqueueSnackbar } = useSnackbar();
     
-
+  // this function pulls data ferom the backend API
   const fetchData = async () => {
-    const res = await api.get("/api/v1/customers");
+    const res = await api.get("/api/v1/employees");
+    console.log(res.data);
     setData(res.data);
     };
     
-  useEffect(() => { fetchData(); }, []);
+  useEffect(() => {
+    fetchData();
+  }, []);
 
   const handleSave = async (form) => {
     try {
       if (edit) {
-        await api.put(`/api/v1/customers/${edit.id}`, form);
+        await api.put(`/api/v1/employees/${edit.id}`, form);
         enqueueSnackbar("Updated successfully", { variant: "success" });
       } else {
-        await api.post("/api/v1/customers", form);
+        await api.post("/api/v1/employees", form);
         enqueueSnackbar("Created successfully", { variant: "success" });
       }
       setOpen(false);
@@ -42,7 +45,7 @@ function CustomerTable() {
 
   const handleDelete = async (id) => {
     try {
-      await api.delete(`/api/v1/customers/${id}`);
+      await api.delete(`/api/v1/employees/${id}`);
       enqueueSnackbar("Deleted", { variant: "success" });
       fetchData();
     } catch {
@@ -57,7 +60,7 @@ function CustomerTable() {
   return (
     <>
       <TextField label="Search" onChange={(e) => setSearch(e.target.value)} />
-      <Button onClick={() => setOpen(true)}>Add Customer</Button>
+      <Button onClick={() => setOpen(true)}>Add Employee</Button>
 
       <Table>
         <TableHead>

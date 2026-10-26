@@ -19,18 +19,18 @@ public class CustomerService {
 
     public Customer getCustomerById(Long id){
         return customerRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Customer not found"));
+                .orElseThrow(() ->
+                        new RuntimeException("Customer not found"));
     }
 
     public Customer createCustomer(Customer customer){
-
         return customerRepository.save(customer);
     }
 
-
     public Customer updateCustomer(Long id, Customer updatedCustomer) {
         Customer existing = customerRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Customer not found"));
+                .orElseThrow(() -> new
+                        RuntimeException("Customer not found"));
 
         existing.setName(updatedCustomer.getName());
         existing.setEmail(updatedCustomer.getEmail());
@@ -39,7 +39,6 @@ public class CustomerService {
     }
 
     public void deleteCustomer(Long id) {
-
         customerRepository.deleteById(id);
     }
 

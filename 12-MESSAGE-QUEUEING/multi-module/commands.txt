@@ -2,14 +2,26 @@
 mvn curl http://localhost:8080/api/customer/123clean
 
 // INSTALL A SPRING PROJECT
-mvn compile
+mvn clean compile
 
 // RUN A SPRING PROJECT 
 mvn spring-boot:run
 
 // TESTING CUSTOMER SERVICE
 
-curl http://localhost:8080/api/customer/9123
+curl http://localhost:8080/api/customers/123
+curl http://localhost:8080/api/customers/123
+
+curl -X POST http://localhost:8080/api/customers \
+  -H "Content-Type: application/json" \
+  -d '{
+    "firstName": "Isaac",
+    "lastName": "Sobotie",
+    "email": "isaac@example.com"
+  }'
+
+// test fraud microservice
+curl -i http://localhost:8081/api/fraud/1
 
 
 // TESTING FRAUD SERVICE
@@ -26,3 +38,10 @@ docker compose up -d
 
 // RUNNING RABBITMQ SERVER
 docker run -d --name reynard -p 5672:5672 -p 15672:15672 rabbitmq:3.9.11-management-alpine
+
+// TEST MESSAGE QUEUE
+curl -X POST http://localhost:8080/api/customers   -H "Content-Type: application/json"   -d '{
+    "firstName": "Obinna",
+    "lastName": "Sobotie",
+    "email": "obinna@example.com"
+  }'

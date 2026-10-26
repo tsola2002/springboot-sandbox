@@ -1,4 +1,4 @@
-package com.tsola2002;
+package com.tsola2002.amqp;
 
 /**
  * Hello world!

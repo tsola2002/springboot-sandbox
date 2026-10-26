@@ -12,9 +12,9 @@
 
     <artifactId>notificationservice</artifactId>
 
-<properties>
+    <properties>
 
-</properties>
+    </properties>
 
     <dependencies>
 
@@ -73,7 +73,7 @@
             <groupId>io.zipkin.reporter2</groupId>
             <artifactId>zipkin-reporter-brave</artifactId>
         </dependency>
-
+    
     </dependencies>
 
     <build>

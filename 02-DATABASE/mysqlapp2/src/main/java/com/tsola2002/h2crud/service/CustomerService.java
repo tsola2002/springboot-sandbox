@@ -11,7 +11,8 @@ public class CustomerService {
 
     private final CustomerRepository customerRepository;
 
-    public CustomerService(CustomerRepository customerRepository) {
+    public CustomerService(CustomerRepository customerRepository)
+    {
         this.customerRepository = customerRepository;
     }
 
@@ -25,7 +26,8 @@ public class CustomerService {
 
     public Customer getCustomerById(Integer id){
         return customerRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Customer Not found"));
+                .orElseThrow(() ->
+                        new RuntimeException("Customer Not found"));
     }
 
     public Customer updateCustomer(Integer id, Customer updatedCustomer){

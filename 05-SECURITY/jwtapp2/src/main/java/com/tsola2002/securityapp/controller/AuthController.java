@@ -27,7 +27,6 @@ public class AuthController {
             String token = jwtService.generateToken(request.getUsername());
             return Map.of("token", token);
         }
-
         throw new RuntimeException("Invalid Credentials");
     }
 }

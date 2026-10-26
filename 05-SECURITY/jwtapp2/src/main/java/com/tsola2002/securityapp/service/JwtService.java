@@ -24,6 +24,7 @@ public class JwtService {
                 .compact();
     }
 
+    // receives jwt token and extracts the username from it
     public String extractUsername(String token){
         return Jwts.parser()
                 .setSigningKey(key)
@@ -31,7 +32,6 @@ public class JwtService {
                 .getBody()
                 .getSubject();
     }
-
     public boolean validateToken(String token){
         try{
             Jwts.parser().setSigningKey(key).parseClaimsJws(token);

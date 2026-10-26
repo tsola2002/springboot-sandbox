@@ -14,18 +14,13 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/customer")
 public class CustomerController {
-
     @GetMapping
     public List<Customer> getAllCustomers() {
-
         return Arrays.asList(
                 new Customer(1,"John Doe", "Lekki", "Male"),
                 new Customer(2,"Reynard Wilson", "Ajah", "Male"),
                 new Customer(3,"Pearl Wilson", "Ikeja", "Female"),
                 new Customer(4,"Peculiar Jackson", "Ikoyi", "Female")
                 );
-
     }
-
-
 }
